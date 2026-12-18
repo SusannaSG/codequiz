@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeQuiz | Python &amp; Web Dev Quiz</title>
+  <meta name="description" content="A timed quiz on Python, Django, JavaScript, HTML, CSS and Scikit-learn basics. Built with HTML, CSS and vanilla JavaScript.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen active" aria-labelledby="start-title">
+      <p class="eyebrow">Python &amp; Web Dev</p>
+      <h1 id="start-title">CodeQuiz</h1>
+      <p class="lead">10 questions. 15 seconds each. See how well you know the basics of Python, Django, JavaScript, HTML and CSS.</p>
+
+      <ul class="rules">
+        <li>Pick an answer by clicking it or pressing <kbd>1</kbd>–<kbd>4</kbd></li>
+        <li>Press <kbd>Enter</kbd> to go to the next question</li>
+        <li>Unanswered questions score zero</li>
+      </ul>
+
+      <p class="best" id="best-score" hidden></p>
+      <button class="btn primary" id="start-btn" type="button">Start Quiz</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen" aria-live="polite">
+      <header class="quiz-header">
+        <span id="progress-text">Question 1 of 10</span>
+        <span id="score-text">Score: 0</span>
+      </header>
+
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="progress-bar"></div></div>
+
+      <div class="timer" aria-label="Time remaining">
+        <div class="timer-fill" id="timer-bar"></div>
+        <span id="timer-text">15s</span>
+      </div>
+
+      <h2 id="question-text">Question goes here</h2>
+      <div id="options" class="options" role="group" aria-label="Answer options"></div>
+
+      <p id="feedback" class="feedback" hidden></p>
+      <button class="btn primary" id="next-btn" type="button" hidden>Next →</button>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="screen" aria-labelledby="result-title">
+      <p class="eyebrow">Quiz complete</p>
+      <h2 id="result-title">Your result</h2>
+
+      <div class="score-ring" id="score-ring">
+        <span id="final-score">0/10</span>
+      </div>
+      <p class="lead" id="result-message"></p>
+
+      <details class="review">
+        <summary>Review your answers</summary>
+        <ol id="review-list"></ol>
+      </details>
+
+      <button class="btn primary" id="restart-btn" type="button">Play Again</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
